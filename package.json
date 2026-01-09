@@ -1,0 +1,128 @@
+{
+  "name": "ai-review-commit",
+  "displayName": "AI Review & Commit",
+  "description": "AI-powered code review before commit with auto-generated commit messages",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ai-review-commit"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "commit",
+    "ai",
+    "copilot",
+    "code review",
+    "automation"
+  ],
+  "activationEvents": [
+    "onCommand:ai-review-commit.reviewAndCommit",
+    "onCommand:ai-review-commit.quickCommit"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ai-review-commit.reviewAndCommit",
+        "title": "AI Review & Commit",
+        "category": "Git",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "ai-review-commit.quickCommit",
+        "title": "Quick AI Commit (Skip Review)",
+        "category": "Git",
+        "icon": "$(rocket)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "ai-review-commit.reviewAndCommit",
+        "key": "ctrl+shift+r ctrl+shift+c",
+        "mac": "cmd+shift+r cmd+shift+c",
+        "when": "!inDebugMode"
+      },
+      {
+        "command": "ai-review-commit.quickCommit",
+        "key": "ctrl+shift+q ctrl+shift+c",
+        "mac": "cmd+shift+q cmd+shift+c",
+        "when": "!inDebugMode"
+      }
+    ],
+    "configuration": {
+      "title": "AI Review & Commit",
+      "properties": {
+        "aiReviewCommit.autoReview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically review code before commit"
+        },
+        "aiReviewCommit.autoPush": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically push after successful commit"
+        },
+        "aiReviewCommit.reviewSeverity": {
+          "type": "string",
+          "enum": ["strict", "moderate", "lenient"],
+          "default": "moderate",
+          "description": "How strict the AI review should be"
+        },
+        "aiReviewCommit.commitMessageStyle": {
+          "type": "string",
+          "enum": ["conventional", "descriptive", "short"],
+          "default": "conventional",
+          "description": "Style of auto-generated commit messages"
+        },
+        "aiReviewCommit.maxDiffSize": {
+          "type": "number",
+          "default": 50000,
+          "description": "Maximum diff size (in characters) to send to AI"
+        }
+      }
+    },
+    "menus": {
+      "scm/title": [
+        {
+          "command": "ai-review-commit.reviewAndCommit",
+          "group": "navigation",
+          "when": "scmProvider == git"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "@vscode/test-electron": "^2.3.8",
+    "eslint": "^8.56.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.3",
+    "@vscode/vsce": "^2.22.0"
+  },
+  "dependencies": {}
+}
